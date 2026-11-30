@@ -161,6 +161,10 @@ local dither_seed = 10000
 --hide@dither_seed:dither_pattern==13
 --hide@dither_seed:dither_pattern==14
 --hide@dither_seed:dither_pattern==15
+---$checksection:dither::反転
+local dither_invert = false
+
+--hide@dither_invert:dither_pattern==0
 --group:塗り設定,false
 ---$track:塗り追加幅, min = 0, max = 1000, step = 0.01, scale = 0.2
 local inflation = 0
@@ -232,6 +236,10 @@ local fill_dither_seed = 20000
 --hide@fill_dither_seed:fill_dither_pattern==13
 --hide@fill_dither_seed:fill_dither_pattern==14
 --hide@fill_dither_seed:fill_dither_pattern==15
+---$checksection:fill::dither::反転
+local fill_dither_invert = false
+
+--hide@fill_dither_invert:fill_dither_pattern==0
 --group:ランダム変化,false
 ---$tips:パスの描画方向に沿ったランダム変動の周期，ピクセル単位
 ---$track:ランダム周期, min = 4, max = 1024, step = 0.001, scale = 0.25
@@ -268,22 +276,24 @@ local rand_seed = 10000
 ---     :  dash_end_shape: string?,
 ---     :  antialias: number?,
 ---     :  dither_pattern: string?,
----     :  dither_seed: number?,
 ---     :  dither_rate: number?,
 ---     :  dither_size: number?,
 ---     :  dither_X: number?,
 ---     :  dither_Y: number?,
 ---     :  dither_angle: number?,
+---     :  dither_seed: number?,
+---     :  dither_invert: boolean|number|nil,
 ---     :  inflation: number?,
 ---     :  alpha_fill: number?,
 ---     :  fill_antialias: number?,
 ---     :  fill_dither_pattern: string?,
----     :  fill_dither_seed: number?,
 ---     :  fill_dither_rate: number?,
 ---     :  fill_dither_size: number?,
 ---     :  fill_dither_X: number?,
 ---     :  fill_dither_Y: number?,
 ---     :  fill_dither_angle: number?,
+---     :  fill_dither_seed: number?,
+---     :  fill_dither_invert: boolean|number|nil,
 ---     :  rand_period: number?,
 ---     :  rand_amplify: number?,
 ---     :  rand_seed: number?,
@@ -348,22 +358,24 @@ dash_pos = tonumber(PI.dash_pos) or dash_pos;
 dash_end_shape = path_s.PI.end_shape(PI.dash_end_shape, dash_end_shape);
 antialias = tonumber(PI.antialias) or antialias;
 dither_pattern = path_s.PI.dither_pattern(PI.dither_pattern, dither_pattern);
-dither_seed = tonumber(PI.dither_seed) or dither_seed;
 dither_rate = tonumber(PI.dither_rate) or dither_rate;
 dither_size = tonumber(PI.dither_size) or dither_size;
 dither_X = tonumber(PI.dither_X) or dither_X;
 dither_Y = tonumber(PI.dither_Y) or dither_Y;
 dither_angle = tonumber(PI.dither_angle) or dither_angle;
+dither_seed = tonumber(PI.dither_seed) or dither_seed;
+dither_invert = path_s.PI.as_bool(PI.dither_invert, dither_invert);
 inflation = tonumber(PI.inflation) or inflation;
 alpha_fill = tonumber(PI.alpha_fill) or alpha_fill;
 fill_antialias = tonumber(PI.fill_antialias) or fill_antialias;
 fill_dither_pattern = path_s.PI.dither_pattern(PI.fill_dither_pattern, fill_dither_pattern);
-fill_dither_seed = tonumber(PI.fill_dither_seed) or fill_dither_seed;
 fill_dither_rate = tonumber(PI.fill_dither_rate) or fill_dither_rate;
 fill_dither_size = tonumber(PI.fill_dither_size) or fill_dither_size;
 fill_dither_X = tonumber(PI.fill_dither_X) or fill_dither_X;
 fill_dither_Y = tonumber(PI.fill_dither_Y) or fill_dither_Y;
 fill_dither_angle = tonumber(PI.fill_dither_angle) or fill_dither_angle;
+fill_dither_seed = tonumber(PI.fill_dither_seed) or fill_dither_seed;
+fill_dither_invert = path_s.PI.as_bool(PI.fill_dither_invert, fill_dither_invert);
 rand_period = tonumber(PI.rand_period) or rand_period;
 rand_amplify = tonumber(PI.rand_amplify) or rand_amplify;
 rand_seed = tonumber(PI.rand_seed) or rand_seed;
@@ -500,7 +512,7 @@ if has_fill or has_chrome then
 				pattern = fill_dither_pattern, seed = fill_dither_seed,
 				rate = fill_dither_rate,
 				cx = obj.cx + obj.w / 2 + fill_dither_X, cy = obj.cy + obj.h / 2 + fill_dither_Y,
-				size = fill_dither_size, rot = fill_dither_angle,
+				size = fill_dither_size, rot = fill_dither_angle, inv = fill_dither_invert,
 			},
 			cache_name, n_pts,
 			has_chrome and { name = "tempbuffer", w = obj.w, h = obj.h } or nil);
@@ -515,7 +527,7 @@ if has_fill or has_chrome then
 				pattern = dither_pattern, seed = dither_seed,
 				rate = dither_rate,
 				cx = obj.cx + obj.w / 2 + dither_X, cy = obj.cy + obj.h / 2 + dither_Y,
-				size = dither_size, rot = dither_angle,
+				size = dither_size, rot = dither_angle, inv = dither_invert,
 			},
 			cache_name, n_pts, len, true,
 			start_pos, end_pos, end_shape, join_shape, join_shape == 2 and 2 or 1.4,

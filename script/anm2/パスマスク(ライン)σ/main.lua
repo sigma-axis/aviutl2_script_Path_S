@@ -160,6 +160,10 @@ local dither_seed = 10000
 --hide@dither_seed:dither_pattern==13
 --hide@dither_seed:dither_pattern==14
 --hide@dither_seed:dither_pattern==15
+---$checksection:dither::反転
+local dither_invert = false
+
+--hide@dither_invert:dither_pattern==0
 --group:配置,false
 ---$track:移動X, min = -4000, max = 4000, step = 0.01, scale = 0.25
 local X = 0
@@ -259,12 +263,13 @@ local snap_threshold = 8
 ---     :  dash_end_shape: string?,
 ---     :  antialias: number?,
 ---     :  dither_pattern: string?,
----     :  dither_seed: number?,
 ---     :  dither_rate: number?,
 ---     :  dither_size: number?,
 ---     :  dither_X: number?,
 ---     :  dither_Y: number?,
 ---     :  dither_angle: number?,
+---     :  dither_seed: number?,
+---     :  dither_invert: boolean|number|nil,
 ---     :  X, Y: number?,
 ---     :  zoom: number?,
 ---     :  rotate: number?,
@@ -341,12 +346,13 @@ dash_pos = tonumber(PI.dash_pos) or dash_pos;
 dash_end_shape = path_s.PI.end_shape(PI.dash_end_shape, dash_end_shape);
 antialias = tonumber(PI.antialias) or antialias;
 dither_pattern = path_s.PI.dither_pattern(PI.dither_pattern, dither_pattern);
-dither_seed = tonumber(PI.dither_seed) or dither_seed;
 dither_rate = tonumber(PI.dither_rate) or dither_rate;
 dither_size = tonumber(PI.dither_size) or dither_size;
 dither_X = tonumber(PI.dither_X) or dither_X;
 dither_Y = tonumber(PI.dither_Y) or dither_Y;
 dither_angle = tonumber(PI.dither_angle) or dither_angle;
+dither_seed = tonumber(PI.dither_seed) or dither_seed;
+dither_invert = path_s.PI.as_bool(PI.dither_invert, dither_invert);
 X = tonumber(PI.X) or X;
 Y = tonumber(PI.Y) or Y;
 zoom = tonumber(PI.zoom) or zoom;
@@ -397,7 +403,7 @@ else
 			pattern = dither_pattern, seed = dither_seed,
 			rate = dither_rate,
 			cx = X + obj.w / 2 + dither_X, cy = Y + obj.h / 2 + dither_Y,
-			size = dither_size, rot = dither_angle,
+			size = dither_size, rot = dither_angle, inv = dither_invert,
 		},
 		path_type, points, num_points - (loop and 0 or 1), loop, precision,
 		start_pos, end_pos, end_shape, join_shape, miter_limit,

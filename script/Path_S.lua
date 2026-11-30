@@ -277,15 +277,16 @@ local PI_choose_dither_pattern do
 	end
 end
 
----@class dither_setting ディザ設定．
----@field width number ディザリングの幅．ピクセル単位．0.0 以上．
----@field pattern dither_pattern ディザパターン．
----@field seed integer ノイズのシード．
----@field rate number ディザリングの影響の強さ．0.0 -- 1.0.
----@field cx number パターンの原点の X 座標．バッファ左上からのピクセル単位の相対座標．
----@field cy number パターンの原点の Y 座標．バッファ左上からのピクセル単位の相対座標．
----@field size number ディザリングのドットの拡大率．1.0 以上の実数.
----@field rot number ディザリングの回転角．時計回りのラジアン単位．
+---@class dither_setting # ディザ設定．
+---@field width number # ディザリングの幅．ピクセル単位．0.0 以上．
+---@field pattern dither_pattern # ディザパターン．
+---@field seed integer # ノイズのシード．
+---@field rate number # ディザリングの影響の強さ．0.0 -- 1.0.
+---@field cx number # パターンの原点の X 座標．バッファ左上からのピクセル単位の相対座標．
+---@field cy number # パターンの原点の Y 座標．バッファ左上からのピクセル単位の相対座標．
+---@field size number # ディザリングのドットの拡大率．1.0 以上の実数.
+---@field rot number # ディザリングの回転角．時計回りのラジアン単位．
+---@field inv boolean # ディザリングを反転するかどうか．
 
 ---@alias antialias # アンチエイリアス幅，またはディザ設定．
 ---| number # アンチエイリアス幅．ピクセル単位．0.0 以上．
@@ -303,6 +304,7 @@ local function wrap_antialias(antialias)
 		width = antialias,
 		pattern = 0, seed = 0, rate = 0,
 		cx = 0, cy = 0, size = 1, rot = 0,
+		inv = false,
 	};
 end
 
@@ -1332,7 +1334,7 @@ local function path_mask_area_buffered(
 		antialias.cx, antialias.cy;
 		dc, -ds, 0, 0,
 		ds, dc;
-		math.max(1 - antialias.rate, 1 / 1024), antialias.seed; antialias.pattern;
+		math.max(1 - antialias.rate, 1 / 1024), antialias.seed; antialias.pattern; antialias.inv ? 1 : 0;
 	}, "mask");
 end
 
@@ -1520,7 +1522,7 @@ local function path_mask_line_buffered(
 			antialias.cx, antialias.cy;
 			dc, -ds, 0, 0,
 			ds, dc;
-			math.max(1 - antialias.rate, 1 / 1024); antialias.seed; antialias.pattern;
+			math.max(1 - antialias.rate, 1 / 1024); antialias.seed; antialias.pattern; antialias.inv ? 1 : 0;
 
 			end_shape; join_shape; 1 - 2 / miter_limit ^ 2;
 		}, "mask");
@@ -1534,12 +1536,13 @@ local function path_mask_line_buffered(
 			antialias.cx, antialias.cy;
 			dc, -ds, 0, 0,
 			ds, dc;
-			math.max(1 - antialias.rate, 1 / 1024); antialias.seed; antialias.pattern;
+			math.max(1 - antialias.rate, 1 / 1024); antialias.seed; antialias.pattern; antialias.inv ? 1 : 0;
 
 			#dash_pat, dash_len0, dash_idx0 - 1;
 
 			end_shape; join_shape; dash_end_shape; 1 - 2 / miter_limit ^ 2;
 
+			0, 0, 0;
 			len_path * phase_whole0, len_path * phase_whole1, len_path * phase_whole2, len_path * 2;
 			unpack(dash_pat)
 		}, "mask");
@@ -1705,9 +1708,10 @@ local partial_filter_check_cxt, partial_filter_make_cxt, partial_filter_combine 
 		-- antialias
 		if type(t[8]) ~= "table" then return nil;
 		else
-			local width, pattern, seed, rate, cx, cy, size = t[8].width, t[8].pattern, t[8].seed, t[8].rate, t[8].cx, t[8].cy, t[8].size;
+			local width, pattern, seed, rate, cx, cy, size, rot, inv = t[8].width, t[8].pattern, t[8].seed, t[8].rate, t[8].cx, t[8].cy, t[8].size, t[8].rot, t[8].inv;
 			if type(width) ~= "number" or type(pattern) ~= "number"  or type(rate) ~= "number" or type(seed) ~= "number"
-				or type(cx) ~= "number" or type(cy) ~= "number" or type(size) ~= "number"then return nil;
+				or type(cx) ~= "number" or type(cy) ~= "number" or type(size) ~= "number"
+				or type(rot) ~= "number" or type(inv) ~= "boolean" then return nil;
 			elseif width < 0 then return nil;
 			elseif rate < 0 or rate > 1 then return nil;
 			elseif size < 1 then return nil end

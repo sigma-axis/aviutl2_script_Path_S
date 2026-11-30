@@ -153,6 +153,10 @@ local dither_seed = 10000
 --hide@dither_seed:dither_pattern==13
 --hide@dither_seed:dither_pattern==14
 --hide@dither_seed:dither_pattern==15
+---$checksection:dither::反転
+local dither_invert = false
+
+--hide@dither_invert:dither_pattern==0
 --group:ランダム変化,false
 ---$tips:パスの描画方向に沿ったランダム変動の周期，ピクセル単位
 ---$track:ランダム周期, min = 4, max = 1024, step = 0.01, scale = 0.25
@@ -192,12 +196,13 @@ local rand_seed = 10000
 ---     :  dash_end_shape: string?,
 ---     :  antialias: number?,
 ---     :  dither_pattern: string?,
----     :  dither_seed: number?,
 ---     :  dither_rate: number?,
 ---     :  dither_size: number?,
 ---     :  dither_X: number?,
 ---     :  dither_Y: number?,
 ---     :  dither_angle: number?,
+---     :  dither_seed: number?,
+---     :  dither_invert: boolean|number|nil,
 ---     :  rand_period: number?,
 ---     :  rand_amplify: number?,
 ---     :  rand_fix_end: boolean|number|nil,
@@ -244,12 +249,13 @@ dash_pos = tonumber(PI.dash_pos) or dash_pos;
 dash_end_shape = path_s.PI.end_shape(PI.dash_end_shape, dash_end_shape);
 antialias = tonumber(PI.antialias) or antialias;
 dither_pattern = path_s.PI.dither_pattern(PI.dither_pattern, dither_pattern);
-dither_seed = tonumber(PI.dither_seed) or dither_seed;
 dither_rate = tonumber(PI.dither_rate) or dither_rate;
 dither_size = tonumber(PI.dither_size) or dither_size;
 dither_X = tonumber(PI.dither_X) or dither_X;
 dither_Y = tonumber(PI.dither_Y) or dither_Y;
 dither_angle = tonumber(PI.dither_angle) or dither_angle;
+dither_seed = tonumber(PI.dither_seed) or dither_seed;
+dither_invert = path_s.PI.as_bool(PI.dither_invert, dither_invert);
 rand_period = tonumber(PI.rand_period) or rand_period;
 rand_amplify = tonumber(PI.rand_amplify) or rand_amplify;
 rand_fix_end = path_s.PI.as_bool(PI.rand_fix_end, rand_fix_end);
@@ -398,7 +404,7 @@ path_s.path_mask_line(
 		pattern = dither_pattern, seed = dither_seed,
 		rate = dither_rate,
 		cx = obj.cx + obj.w / 2 + dither_X, cy = obj.cy + obj.h / 2 + dither_Y,
-		size = dither_size, rot = dither_angle,
+		size = dither_size, rot = dither_angle, inv = dither_invert,
 	},
 	nil, pts, n_pts - 1, false, 1,
 	start_pos, end_pos, end_shape, join_shape, miter_limit,

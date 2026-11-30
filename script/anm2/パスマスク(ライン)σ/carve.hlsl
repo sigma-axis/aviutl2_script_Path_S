@@ -3,7 +3,7 @@ cbuffer constant0 : register(b0) {
 	float N_f, loop_f, padding, aa_thick;
 	float2 dither_offset;
 	float2x2 inv_dither_mat;
-	float dither_buff, noise_seed, dither_pattern;
+	float dither_buff, noise_seed, dither_pattern, dither_inv;
 	float end_shape_f, join_shape_f, dot_lim;
 };
 static const uint
@@ -48,9 +48,9 @@ float4 carve(float4 pos : SV_Position) : SV_Target
 
 	float a = 1 - (sqrt(sq_dist) - padding) / aa_thick;
 	float noise = 0;
-	[branch] if (dither_pattern != 0) noise = dither_func(
+	[branch] if (dither_pattern != 0) noise = abs(dither_inv - dither_func(
 		mul(inv_dither_mat, pos.xy - dither_offset),
-		uint2(noise_seed, 101), dither_pattern);
+		uint2(noise_seed, 101), dither_pattern));
 	a = (a - (1 - dither_buff) * noise) / dither_buff;
 	return float4(0, 0, 0, dot(alpha_map, float2(saturate(a), 1)));
 }
