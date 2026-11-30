@@ -4,13 +4,13 @@ project:
     NAME: Path_S
     AUTHOR: σ軸
     PUBLISH_PAGE: https://github.com/sigma-axis/aviutl2_script_Path_S
-    LEAST_AVIUTL_VERSION: "2011000"
-    LEAST_AVIUTL_VERSION_STRING: "2.1.10"
+    LEAST_AVIUTL_VERSION: "2011400"
+    LEAST_AVIUTL_VERSION_STRING: "2.1.14"
 
 package:
   id: Path_S
   name: パス描画スクリプト Path_S
-  version: v2.51
+  version: v2.60-wip
   information: "{name} {version} by {AUTHOR}"
   script_sub_dir: ""
   uninstall_sub_folder_file: false

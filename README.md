@@ -40,7 +40,7 @@
 
   http://spring-fragrance.mints.ne.jp/aviutl
 
-  - `v2.1.18a` で動作確認済み．
+  - `v2.1.20` で動作確認済み．
 
 ## 導入方法
 
@@ -51,11 +51,11 @@
 
 ### For non-Japanese speaking users
 
-You may be able to find language translation file for this script / plugin from [this repository](https://github.com/sigma-axis/aviutl2_translations_sigma-axis).
+You may be able to find a language translation file for this script from [this repository](https://github.com/sigma-axis/aviutl2_translations_sigma-axis). 
 
-Translation files enable names, parameters and commands of the scripts / plugins to be displayed in other languages.
+Translation files enable names and parameters of the scripts / filters to be displayed in other languages.
 
-Although, usage documentations for this script / plugin in languages other than Japanese are not available now.
+However, usage documentation for this script in languages other than Japanese is not available now.
 
 ##  スクリプトの種類
 
@@ -330,7 +330,7 @@ Although, usage documentations for this script / plugin in languages other than 
 
   最小値は 0, 最大値は 200, 初期値は 8.
 
-####  ぼかし幅 / ディザリング / ノイズシード / ディザ強さ / ドットサイズ / 移動X / 移動Y / 回転
+####  ぼかし幅 / ディザリング / ディザ強さ / ドットサイズ / 移動X / 移動Y / 回転 / ノイズシード
 
 パスで囲った領域や，ライン部分のアンチエイリアスやディザリングに関する設定です．
 
@@ -351,17 +351,21 @@ Although, usage documentations for this script / plugin in languages other than 
   | パターン | サンプル |
   |:---:|:---:|
   | `なし` | ![ディザリングなし](https://github.com/user-attachments/assets/6ca13b21-b652-4e06-9701-dec46a7fc33a) |
-  | `Checker` | ![Checker でのディザリング](https://github.com/user-attachments/assets/51ae3815-f4f0-4f88-ac7f-9139c991606d) |
-  | `Bayer 2x2` | ![Bayer 2x2 でのディザリング](https://github.com/user-attachments/assets/90105ade-c77a-4017-8011-4879c9f52be6) |
-  | `Bayer 4x4` | ![Bayer 4x4 でのディザリング](https://github.com/user-attachments/assets/ab653d91-fa7e-4fe8-8daf-4fbe7867ed3a) |
-  | `Bayer 256x256` | ![Bayer 256x256 でのディザリング](https://github.com/user-attachments/assets/ea018a2e-1d1a-404a-a779-55769243a867) |
-  | `IGN` | ![Interleaved Gradient Noise でのディザリング](https://github.com/user-attachments/assets/e04bd74f-719e-4bfa-b1e6-870116ee8e1e) |
-  | `White Noise` | ![White Noise でのディザリング](https://github.com/user-attachments/assets/3a588a5c-e36b-4749-b837-ff78d950648f) |
-  | `Perlin Noise` | ![Perlin Noise でのディザリング](https://github.com/user-attachments/assets/5893e0c7-1a6e-4486-aaeb-ef90a459dbdd) |
-  | `Halftone` | ![Halftone でのディザリング](https://github.com/user-attachments/assets/31468a32-bddb-41b9-83fb-fa0b5b4263e8) |
-  | `Halftone Honeycomb` | ![Halftone Honeycomb でのディザリング](https://github.com/user-attachments/assets/e2c475d4-2b2b-4923-bb83-2b2136a90dcb) |
-  | `Halftone Square` | ![Halftone Square でのディザリング](https://github.com/user-attachments/assets/19fe9190-e54f-4039-9e93-c6d07dea63b1) |
-  | `Stripe` | ![Stripe でのディザリング](https://github.com/user-attachments/assets/f6bebb0c-d0d1-43e8-b4f1-43748c26589e) |
+  | `Checker` | ![Checker でのディザリング](https://github.com/user-attachments/assets/ed9cfe01-b135-4f51-ac8b-773cf0f1d90b) |
+  | `Bayer 2x2` | ![Bayer 2x2 でのディザリング](https://github.com/user-attachments/assets/401dad56-e53b-455c-ba42-699c197fe8a6) |
+  | `Bayer 4x4` | ![Bayer 4x4 でのディザリング](https://github.com/user-attachments/assets/9fe8651c-3417-4321-bc69-bf814a41d497) |
+  | `Bayer 256x256` | ![Bayer 256x256 でのディザリング](https://github.com/user-attachments/assets/ceb38b19-9619-4788-a06a-4247b86b25c4) |
+  | `IGN` | ![Interleaved Gradient Noise でのディザリング](https://github.com/user-attachments/assets/e9b0aad6-391d-4dd7-8eb5-8d658e333dbc) |
+  | `White Noise` | ![White Noise でのディザリング](https://github.com/user-attachments/assets/b3ef4ca9-8a90-49bc-9cf7-cc070334f692) |
+  | `Perlin Noise` | ![Perlin Noise でのディザリング](https://github.com/user-attachments/assets/2070bbe6-0d82-4122-a076-fd585caeb03e) |
+  | `Halftone` | ![Halftone でのディザリング](https://github.com/user-attachments/assets/02151027-5c90-406c-91f7-97999351354f) |
+  | `Halftone Honeycomb` | ![Halftone Honeycomb でのディザリング](https://github.com/user-attachments/assets/5e5933d1-cc97-45ea-8b96-263b3e20c118) |
+  | `Halftone Square` | ![Halftone Square でのディザリング](https://github.com/user-attachments/assets/fa3a0260-fd63-4f53-9102-a720f9e0e924) |
+  | `Halftone Triangle` | ![Halftone Triangle でのディザリング](https://github.com/user-attachments/assets/38f39ebb-74fd-4247-b1b1-52625e2974e9) |
+  | `Stripe` | ![Stripe でのディザリング](https://github.com/user-attachments/assets/ee3851e5-98e9-4eec-b5cc-8a29b1477f62) |
+  | `Mesh` | ![Mesh でのディザリング](https://github.com/user-attachments/assets/6d44a573-3734-4970-9e7f-f22f8f4d4574) |
+  | `Mesh Triangle` | ![Mesh Triangle でのディザリング](https://github.com/user-attachments/assets/2931ca18-7f2b-4163-903e-77996369e893) |
+  | `Mesh Hexagon` | ![Mesh Hexagon でのディザリング](https://github.com/user-attachments/assets/91837b1e-70e2-4b0a-8a5e-f77cf4fac990) |
 
   - `IGN` は “Interleaved Gradient Noise” の略．
 
@@ -372,15 +376,6 @@ Although, usage documentations for this script / plugin in languages other than 
   - 一部パターンは厳密には，ディザリングには分類されないかもしれません．
 
   初期値は `なし`.
-
-- **ノイズシード**
-
-  パターンの一部にはランダムなノイズを生成するものがあります．そのランダムさを決定する乱数のシードを指定します．
-
-  - 0 以上のシードだと同じシードでも別オブジェクトだと別の乱数．
-  - 負のシードだと，同じシードなら別オブジェクトでも同じ乱数．
-
-  最小値は -65536, 最大値は 65535, 初期値は 10000 (一部 20000 のものも).
 
 - **ディザ強さ**
 
@@ -405,6 +400,15 @@ Although, usage documentations for this script / plugin in languages other than 
   パターン模様を回転します．回転角度を度数単位で指定．
 
   最小値は -3600, 最大値は 3600, 初期値は 0.
+
+- **ノイズシード**
+
+  パターンの一部にはランダムなノイズを生成するものがあります．そのランダムさを決定する乱数のシードを指定します．
+
+  - 0 以上のシードだと同じシードでも別オブジェクトだと別の乱数．
+  - 負のシードだと，同じシードなら別オブジェクトでも同じ乱数．
+
+  最小値は -65536, 最大値は 65535, 初期値は 10000 (一部 20000 のものも).
 
 > [!TIP]
 > 「パターン」に Halftone などの連続性のあるものを選んでいる場合，「ディザ強さ」が 100% だとジャギーな見え方になってしまいます．90 % など少し低い値にするとアンチエイリアスがかかってくれます．
@@ -1141,23 +1145,23 @@ Although, usage documentations for this script / plugin in languages other than 
   dash_end_shape = str,      -- string 型で "dash::端の形状" の項目を上書き，または nil.
   antialias = num,           -- number 型で "ぼかし幅" の項目を上書き，または nil.
   dither_pattern = str,      -- string 型で "ディザリング" の項目を上書き，または nil.
-  dither_seed = num,         -- number 型で "dither::ノイズシード" の項目を上書き，または nil.
   dither_rate = num,         -- number 型で "ディザ強さ" の項目を上書き，または nil.
   dither_size = num,         -- number 型で "dither::ドットサイズ" の項目を上書き，または nil.
   dither_X = num,            -- number 型で "dither::移動X" の項目を上書き，または nil.
   dither_Y = num,            -- number 型で "dither::移動Y" の項目を上書き，または nil.
   dither_angle = num,        -- number 型で "dither::回転" の項目を上書き，または nil.
+  dither_seed = num,         -- number 型で "dither::ノイズシード" の項目を上書き，または nil.
   inflation = num,           -- number 型で "塗り追加幅" の項目を上書き，または nil.
   alpha_fill = num,          -- number 型で "塗り透明度" の項目を上書き，または nil.
   mode_fill = str,           -- string 型で "塗り範囲" の項目を上書き，または nil.
   fill_antialias = num,      -- number 型で "fill::ぼかし幅" の項目を上書き，または nil.
   fill_dither_pattern = str, -- string 型で "fill::ディザリング" の項目を上書き，または nil.
-  fill_dither_seed = num,    -- number 型で "fill::dither::ノイズシード" の項目を上書き，または nil.
   fill_dither_rate = num,    -- number 型で "fill::ディザ強さ" の項目を上書き，または nil.
   fill_dither_size = num,    -- number 型で "fill::dither::ドットサイズ" の項目を上書き，または nil.
   fill_dither_X = num,       -- number 型で "fill::dither::移動X" の項目を上書き，または nil.
   fill_dither_Y = num,       -- number 型で "fill::dither::移動Y" の項目を上書き，または nil.
   fill_dither_angle = num,   -- number 型で "fill::dither::回転" の項目を上書き，または nil.
+  fill_dither_seed = num,    -- number 型で "fill::dither::ノイズシード" の項目を上書き，または nil.
   rand_period = num,         -- number 型で "ランダム周期" の項目を上書き，または nil.
   rand_amplify = num,        -- number 型で "ランダム振幅" の項目を上書き，または nil.
   rand_fix_end = bool,       -- boolean 型で "ランダム固定端" を上書き，または nil. 0 を false, 0 以外を true として number 型も可能．
@@ -1189,12 +1193,12 @@ Although, usage documentations for this script / plugin in languages other than 
   dash_end_shape = str, -- string 型で "dash::端の形状" の項目を上書き，または nil.
   antialias = num,      -- number 型で "ぼかし幅" の項目を上書き，または nil.
   dither_pattern = str, -- string 型で "ディザリング" の項目を上書き，または nil.
-  dither_seed = num,    -- number 型で "dither::ノイズシード" の項目を上書き，または nil.
   dither_rate = num,    -- number 型で "ディザ強さ" の項目を上書き，または nil.
   dither_size = num,    -- number 型で "dither::ドットサイズ" の項目を上書き，または nil.
   dither_X = num,       -- number 型で "dither::移動X" の項目を上書き，または nil.
   dither_Y = num,       -- number 型で "dither::移動Y" の項目を上書き，または nil.
   dither_angle = num,   -- number 型で "dither::回転" の項目を上書き，または nil.
+  dither_seed = num,    -- number 型で "dither::ノイズシード" の項目を上書き，または nil.
   rand_period = num,    -- number 型で "ランダム周期" の項目を上書き，または nil.
   rand_amplify = num,   -- number 型で "ランダム振幅" の項目を上書き，または nil.
   rand_fix_end = bool,  -- boolean 型で "ランダム固定端" を上書き，または nil. 0 を false, 0 以外を true として number 型も可能．
@@ -1226,12 +1230,12 @@ Although, usage documentations for this script / plugin in languages other than 
   dash_end_shape = str, -- string 型で "dash::端の形状" の項目を上書き，または nil.
   antialias = num,      -- number 型で "ぼかし幅" の項目を上書き，または nil.
   dither_pattern = str, -- string 型で "ディザリング" の項目を上書き，または nil.
-  dither_seed = num,    -- number 型で "dither::ノイズシード" の項目を上書き，または nil.
   dither_rate = num,    -- number 型で "ディザ強さ" の項目を上書き，または nil.
   dither_size = num,    -- number 型で "dither::ドットサイズ" の項目を上書き，または nil.
   dither_X = num,       -- number 型で "dither::移動X" の項目を上書き，または nil.
   dither_Y = num,       -- number 型で "dither::移動Y" の項目を上書き，または nil.
   dither_angle = num,   -- number 型で "dither::回転" の項目を上書き，または nil.
+  dither_seed = num,    -- number 型で "dither::ノイズシード" の項目を上書き，または nil.
   rand_period = num,    -- number 型で "ランダム周期" の項目を上書き，または nil.
   rand_amplify = num,   -- number 型で "ランダム振幅" の項目を上書き，または nil.
   rand_fix_end = bool,  -- boolean 型で "ランダム固定端" を上書き，または nil. 0 を false, 0 以外を true として number 型も可能．
@@ -1260,12 +1264,12 @@ Although, usage documentations for this script / plugin in languages other than 
   dash_end_shape = str,     -- string 型で "dash::端の形状" の項目を上書き，または nil.
   antialias = num,          -- number 型で "ぼかし幅" の項目を上書き，または nil.
   dither_pattern = str,     -- string 型で "ディザリング" の項目を上書き，または nil.
-  dither_seed = num,        -- number 型で "dither::ノイズシード" の項目を上書き，または nil.
   dither_rate = num,        -- number 型で "ディザ強さ" の項目を上書き，または nil.
   dither_size = num,        -- number 型で "dither::ドットサイズ" の項目を上書き，または nil.
   dither_X = num,           -- number 型で "dither::移動X" の項目を上書き，または nil.
   dither_Y = num,           -- number 型で "dither::移動Y" の項目を上書き，または nil.
   dither_angle = num,       -- number 型で "dither::回転" の項目を上書き，または nil.
+  dither_seed = num,        -- number 型で "dither::ノイズシード" の項目を上書き，または nil.
   head_type = str,          -- string 型で "矢じり配置" の項目を上書き，または nil.
   head_fig = str,           -- string 型で "矢じり図形" の項目を上書き，または nil.
   head_width = num,         -- number 型で "矢じり幅" の項目を上書き，または nil.
@@ -1309,21 +1313,21 @@ Although, usage documentations for this script / plugin in languages other than 
   dash_end_shape = str,      -- string 型で "dash::端の形状" の項目を上書き，または nil.
   antialias = num,           -- number 型で "ぼかし幅" の項目を上書き，または nil.
   dither_pattern = str,      -- string 型で "ディザリング" の項目を上書き，または nil.
-  dither_seed = num,         -- number 型で "dither::ノイズシード" の項目を上書き，または nil.
   dither_rate = num,         -- number 型で "ディザ強さ" の項目を上書き，または nil.
   dither_size = num,         -- number 型で "dither::ドットサイズ" の項目を上書き，または nil.
   dither_X = num,            -- number 型で "dither::移動X" の項目を上書き，または nil.
   dither_Y = num,            -- number 型で "dither::移動Y" の項目を上書き，または nil.
   dither_angle = num,        -- number 型で "dither::回転" の項目を上書き，または nil.
+  dither_seed = num,         -- number 型で "dither::ノイズシード" の項目を上書き，または nil.
   inflation = num,           -- number 型で "塗り追加幅" の項目を上書き，または nil.
   alpha_fill = num,          -- number 型で "塗り透明度" の項目を上書き，または nil.
   fill_dither_pattern = str, -- string 型で "fill::ディザリング" の項目を上書き，または nil.
-  fill_dither_seed = num,    -- number 型で "fill::dither::ノイズシード" の項目を上書き，または nil.
   fill_dither_rate = num,    -- number 型で "fill::ディザ強さ" の項目を上書き，または nil.
   fill_dither_size = num,    -- number 型で "fill::dither::ドットサイズ" の項目を上書き，または nil.
   fill_dither_X = num,       -- number 型で "fill::dither::移動X" の項目を上書き，または nil.
   fill_dither_Y = num,       -- number 型で "fill::dither::移動Y" の項目を上書き，または nil.
   fill_dither_angle = num,   -- number 型で "fill::dither::回転" の項目を上書き，または nil.
+  fill_dither_seed = num,    -- number 型で "fill::dither::ノイズシード" の項目を上書き，または nil.
   rand_period = num,         -- number 型で "ランダム周期" の項目を上書き，または nil.
   rand_amplify = num,        -- number 型で "ランダム振幅" の項目を上書き，または nil.
   rand_seed = num,           -- number 型で "ランダムシード" の項目を上書き，または nil.
@@ -1374,12 +1378,12 @@ radii = { uniform = 10; { 16, 8 }, nil, 20, nil }
   mode_fill = num,        -- string 型で "範囲" の項目を上書き，または nil.
   antialias = num,        -- number 型で "ぼかし幅" の項目を上書き，または nil.
   dither_pattern = str,   -- string 型で "ディザリング" の項目を上書き，または nil.
-  dither_seed = num,      -- number 型で "dither::ノイズシード" の項目を上書き，または nil.
   dither_rate = num,      -- number 型で "ディザ強さ" の項目を上書き，または nil.
   dither_size = num,      -- number 型で "dither::ドットサイズ" の項目を上書き，または nil.
   dither_X = num,         -- number 型で "dither::移動X" の項目を上書き，または nil.
   dither_Y = num,         -- number 型で "dither::移動Y" の項目を上書き，または nil.
   dither_angle = num,     -- number 型で "dither::回転" の項目を上書き，または nil.
+  dither_seed = num,      -- number 型で "dither::ノイズシード" の項目を上書き，または nil.
   X = num, Y = num,       -- number 型で "移動X", "移動Y" の項目を上書き，または nil.
   zoom = num,             -- number 型で "拡大率" の項目を上書き，または nil.
   rotate = num,           -- number 型で "回転" の項目を上書き，または nil.
@@ -1428,12 +1432,12 @@ radii = { uniform = 10; { 16, 8 }, nil, 20, nil }
   dash_end_shape = str,   -- string 型で "dash::端の形状" の項目を上書き，または nil.
   antialias = num,        -- number 型で "ぼかし幅" の項目を上書き，または nil.
   dither_pattern = str,   -- string 型で "ディザリング" の項目を上書き，または nil.
-  dither_seed = num,      -- number 型で "dither::ノイズシード" の項目を上書き，または nil.
   dither_rate = num,      -- number 型で "ディザ強さ" の項目を上書き，または nil.
   dither_size = num,      -- number 型で "dither::ドットサイズ" の項目を上書き，または nil.
   dither_X = num,         -- number 型で "dither::移動X" の項目を上書き，または nil.
   dither_Y = num,         -- number 型で "dither::移動Y" の項目を上書き，または nil.
   dither_angle = num,     -- number 型で "dither::回転" の項目を上書き，または nil.
+  dither_seed = num,      -- number 型で "dither::ノイズシード" の項目を上書き，または nil.
   X = num, Y = num,       -- number 型で "移動X", "移動Y" の項目を上書き，または nil.
   zoom = num,             -- number 型で "拡大率" の項目を上書き，または nil.
   rotate = num,           -- number 型で "回転" の項目を上書き，または nil.
@@ -1491,12 +1495,12 @@ radii = { uniform = 10; { 16, 8 }, nil, 20, nil }
   mode_fill = num,        -- string 型で "範囲" の項目を上書き，または nil.
   antialias = num,        -- number 型で "ぼかし幅" の項目を上書き，または nil.
   dither_pattern = str,   -- string 型で "ディザリング" の項目を上書き，または nil.
-  dither_seed = num,      -- number 型で "dither::ノイズシード" の項目を上書き，または nil.
   dither_rate = num,      -- number 型で "ディザ強さ" の項目を上書き，または nil.
   dither_size = num,      -- number 型で "dither::ドットサイズ" の項目を上書き，または nil.
   dither_X = num,         -- number 型で "dither::移動X" の項目を上書き，または nil.
   dither_Y = num,         -- number 型で "dither::移動Y" の項目を上書き，または nil.
   dither_angle = num,     -- number 型で "dither::回転" の項目を上書き，または nil.
+  dither_seed = num,      -- number 型で "dither::ノイズシード" の項目を上書き，または nil.
   X = num, Y = num,       -- number 型で "移動X", "移動Y" の項目を上書き，または nil.
   zoom = num,             -- number 型で "拡大率" の項目を上書き，または nil.
   rotate = num,           -- number 型で "回転" の項目を上書き，または nil.
@@ -1545,12 +1549,12 @@ radii = { uniform = 10; { 16, 8 }, nil, 20, nil }
   dash_end_shape = str,   -- string 型で "dash::端の形状" の項目を上書き，または nil.
   antialias = num,        -- number 型で "ぼかし幅" の項目を上書き，または nil.
   dither_pattern = str,   -- string 型で "ディザリング" の項目を上書き，または nil.
-  dither_seed = num,      -- number 型で "dither::ノイズシード" の項目を上書き，または nil.
   dither_rate = num,      -- number 型で "ディザ強さ" の項目を上書き，または nil.
   dither_size = num,      -- number 型で "dither::ドットサイズ" の項目を上書き，または nil.
   dither_X = num,         -- number 型で "dither::移動X" の項目を上書き，または nil.
   dither_Y = num,         -- number 型で "dither::移動Y" の項目を上書き，または nil.
   dither_angle = num,     -- number 型で "dither::回転" の項目を上書き，または nil.
+  dither_seed = num,      -- number 型で "dither::ノイズシード" の項目を上書き，または nil.
   rand_period = num,      -- number 型で "ランダム周期" の項目を上書き，または nil.
   rand_amplify = num,     -- number 型で "ランダム振幅" の項目を上書き，または nil.
   rand_seed = num,        -- number 型で "ランダムシード" の項目を上書き，または nil.
@@ -1594,6 +1598,13 @@ radii = { uniform = 10; { 16, 8 }, nil, 20, nil }
 - **パス部分フィルタσここまで**
 
   [「輪郭パスσ」](#輪郭パスσ)の追加に伴って，[「追加フィルタここまで」](#追加フィルタここまで)を利用するように統合．
+
+##  次の改版予定
+
+- **v2.60** (2026-??-??)
+
+  - ディザリングのパターンに `Halftone Triangle`, `Mesh`, `Mesh Triangle`, `Mesh Hexagon` を追加．
+  - 一部設定項目を並び替え．
 
 ##  改版履歴
 

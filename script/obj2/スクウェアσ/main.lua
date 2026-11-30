@@ -115,23 +115,13 @@ local antialias = 1
 ---Halftone = 8
 ---Halftone Honeycomb = 9
 ---Halftone Square = 10
----Stripe = 11
+---Halftone Triangle = 11
+---Stripe = 12
+---Mesh = 13
+---Mesh Triangle = 14
+---Mesh Hexagon = 15
 local dither_pattern = 0
 
----$tips:0 以上だと同じシードでも別オブジェクトだと別の乱数．
----     :負だと同じシードなら別オブジェクトでも同じ乱数．
----$track:dither::ノイズシード, min = -65536, max = 65535, step = 1
-local dither_seed = 10000
-
---hide@dither_seed:dither_pattern==0
---hide@dither_seed:dither_pattern==1
---hide@dither_seed:dither_pattern==2
---hide@dither_seed:dither_pattern==3
---hide@dither_seed:dither_pattern==4
---hide@dither_seed:dither_pattern==8
---hide@dither_seed:dither_pattern==9
---hide@dither_seed:dither_pattern==10
---hide@dither_seed:dither_pattern==11
 ---$track:ディザ強さ, min = 0, max = 100, step = 0.01
 local dither_rate = 100
 
@@ -153,6 +143,24 @@ local dither_Y = 0
 local dither_angle = 0
 
 --hide@dither_angle:dither_pattern==0
+---$tips:0 以上だと同じシードでも別オブジェクトだと別の乱数．
+---     :負だと同じシードなら別オブジェクトでも同じ乱数．
+---$track:dither::ノイズシード, min = -65536, max = 65535, step = 1
+local dither_seed = 10000
+
+--hide@dither_seed:dither_pattern==0
+--hide@dither_seed:dither_pattern==1
+--hide@dither_seed:dither_pattern==2
+--hide@dither_seed:dither_pattern==3
+--hide@dither_seed:dither_pattern==4
+--hide@dither_seed:dither_pattern==8
+--hide@dither_seed:dither_pattern==9
+--hide@dither_seed:dither_pattern==10
+--hide@dither_seed:dither_pattern==11
+--hide@dither_seed:dither_pattern==12
+--hide@dither_seed:dither_pattern==13
+--hide@dither_seed:dither_pattern==14
+--hide@dither_seed:dither_pattern==15
 --group:塗り設定,false
 ---$track:塗り追加幅, min = 0, max = 1000, step = 0.01, scale = 0.2
 local inflation = 0
@@ -178,23 +186,13 @@ local fill_antialias = 1
 ---Halftone = 8
 ---Halftone Honeycomb = 9
 ---Halftone Square = 10
----Stripe = 11
+---Halftone Triangle = 11
+---Stripe = 12
+---Mesh = 13
+---Mesh Triangle = 14
+---Mesh Hexagon = 15
 local fill_dither_pattern = 0
 
----$tips:0 以上だと同じシードでも別オブジェクトだと別の乱数．
----     :負だと同じシードなら別オブジェクトでも同じ乱数．
----$track:fill::dither::ノイズシード, min = -65536, max = 65535, step = 1
-local fill_dither_seed = 20000
-
---hide@fill_dither_seed:fill_dither_pattern==0
---hide@fill_dither_seed:fill_dither_pattern==1
---hide@fill_dither_seed:fill_dither_pattern==2
---hide@fill_dither_seed:fill_dither_pattern==3
---hide@fill_dither_seed:fill_dither_pattern==4
---hide@fill_dither_seed:fill_dither_pattern==8
---hide@fill_dither_seed:fill_dither_pattern==9
---hide@fill_dither_seed:fill_dither_pattern==10
---hide@fill_dither_seed:fill_dither_pattern==11
 ---$track:fill::ディザ強さ, min = 0, max = 100, step = 0.01
 local fill_dither_rate = 100
 
@@ -216,6 +214,24 @@ local fill_dither_Y = 0
 local fill_dither_angle = 0
 
 --hide@fill_dither_angle:fill_dither_pattern==0
+---$tips:0 以上だと同じシードでも別オブジェクトだと別の乱数．
+---     :負だと同じシードなら別オブジェクトでも同じ乱数．
+---$track:fill::dither::ノイズシード, min = -65536, max = 65535, step = 1
+local fill_dither_seed = 20000
+
+--hide@fill_dither_seed:fill_dither_pattern==0
+--hide@fill_dither_seed:fill_dither_pattern==1
+--hide@fill_dither_seed:fill_dither_pattern==2
+--hide@fill_dither_seed:fill_dither_pattern==3
+--hide@fill_dither_seed:fill_dither_pattern==4
+--hide@fill_dither_seed:fill_dither_pattern==8
+--hide@fill_dither_seed:fill_dither_pattern==9
+--hide@fill_dither_seed:fill_dither_pattern==10
+--hide@fill_dither_seed:fill_dither_pattern==11
+--hide@fill_dither_seed:fill_dither_pattern==12
+--hide@fill_dither_seed:fill_dither_pattern==13
+--hide@fill_dither_seed:fill_dither_pattern==14
+--hide@fill_dither_seed:fill_dither_pattern==15
 --group:ランダム変化,false
 ---$tips:パスの描画方向に沿ったランダム変動の周期，ピクセル単位
 ---$track:ランダム周期, min = 4, max = 1024, step = 0.001, scale = 0.25

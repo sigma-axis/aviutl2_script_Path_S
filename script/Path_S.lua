@@ -1,4 +1,4 @@
-local obj, print, math, tonumber, type, ipairs, unpack, bit, ffi, buffer = obj, print, math, tonumber, type, ipairs, unpack, bit, require("ffi"), require("string.buffer");
+local obj, print, math, tonumber, type, ipairs, unpack, ffi, buffer = obj, print, math, tonumber, type, ipairs, unpack, require("ffi"), require("string.buffer");
 
 if obj.getinfo("version") < tonumber("${LEAST_AVIUTL_VERSION}") then
 	error([[AviUtl ExEdit ${LEAST_AVIUTL_VERSION_STRING} 以降が必要です！]], 2);
@@ -9,9 +9,8 @@ end
 ---@param gui_value boolean 実際にスクリプトのパラメタとして渡ってきた値．
 ---@return boolean
 local function PI_as_bool(pi_value, gui_value)
-	if type(pi_value) == "boolean" then return pi_value;
-	elseif type(pi_value) == "number" then return pi_value ~= 0;
-	else return gui_value end
+	return type(pi_value) == "boolean" ? pi_value :
+		type(pi_value) == "number" ? pi_value ~= 0 : gui_value;
 end
 
 local PI_choose_blend_mode do
@@ -239,7 +238,11 @@ end
 ---| 8 # Halftone
 ---| 9 # Halftone Honeycomb
 ---| 10 # Halftone Square
----| 11 # Stripe
+---| 11 # Halftone Triangle
+---| 12 # Stripe
+---| 13 # Mesh
+---| 14 # Mesh Triangle
+---| 15 # Mesh Hexagon
 local PI_choose_dither_pattern do
 	local name2num = {
 		["なし"] = 0,
@@ -253,12 +256,16 @@ local PI_choose_dither_pattern do
 		["Halftone"] = 8,
 		["Halftone Honeycomb"] = 9,
 		["Halftone Square"] = 10,
-		["Stripe"] = 11,
+		["Halftone Triangle"] = 11,
+		["Stripe"] = 12,
+		["Mesh"] = 13,
+		["Mesh Triangle"] = 14,
+		["Mesh Hexagon"] = 15,
 	};
 	---PI で「ディザリング」指定を適用する．
 	---このパラメタは次の形式で指定されているものとする:
 	---
-	---`--select@dither_pattern:ディザリング=0,なし=0,Checker=1,Bayer 2x2=2,Bayer 4x4=3,Bayer 256x256=4,IGN=5,White Noise=6,Perlin Noise=7,Halftone=8,Halftone Honeycomb=9,Halftone Square=10,Stripe=11`
+	---`--select@dither_pattern:ディザリング=0,なし=0,Checker=1,Bayer 2x2=2,Bayer 4x4=3,Bayer 256x256=4,IGN=5,White Noise=6,Perlin Noise=7,Halftone=8,Halftone Honeycomb=9,Halftone Square=10,Halftone Triangle=11,Stripe=12,Mesh=13,Mesh Triangle=14,Mesh Hexagon=15`
 	---@param pi_value any
 	---@param gui_value dither_pattern
 	---@return dither_pattern
@@ -266,7 +273,7 @@ local PI_choose_dither_pattern do
 		if type(pi_value) == "string" then
 			gui_value = name2num[pi_value] or gui_value;
 		end
-		return math.min(math.max(math.floor(0.5 + gui_value), 0), 11);
+		return math.min(math.max(math.floor(0.5 + gui_value), 0), 15);
 	end
 end
 
@@ -1235,11 +1242,11 @@ end
 local send, retrieve do
 	local function encode_float(x)
 		local d, m, M = 2 ^ 8, -2 ^ 23, 2 ^ 23 - 1;
-		return bit.bor(0xff000000, math.min(math.max(math.floor(x * d + 0.5), m), M));
+		return 0xff000000 | math.min(math.max(math.floor(x * d + 0.5), m), M);
 	end
 	local function decode_float(c)
 		local d = 2 ^ 16;
-		return bit.lshift(c, 8) / d;
+		return (c << 8) / d;
 	end
 	local buf, intptr_t, uint32_t_array, uint32_t_ptr =
 		buffer.new(9), ffi.typeof("intptr_t"), ffi.typeof("uint32_t[?]"), ffi.typeof("uint32_t*");
@@ -1926,7 +1933,6 @@ end
 
 local find_boundaries, find_all_boundaries do
 	local tau, math_min, math_max, math_ceil, math_atan, math_atan2 = 2 * math.pi, math.min, math.max, math.ceil, math.atan, math.atan2;
-	local bit_rshift, bit_band, bit_bor = bit.rshift, bit.band, bit.bor;
 	local ptr_uint32, arr_uint8 = ffi.typeof("uint32_t*"), ffi.typeof("uint8_t[?]");
 
 	-- `dir` shall mean as, for each opaque pixel,
@@ -1960,9 +1966,9 @@ local find_boundaries, find_all_boundaries do
 
 	local function pt_cand_anchor(X, Y, dx, dy, buf, w, h, thresh)
 		local x, y = X + dy, Y - dx;
-		local a0, a1 = bit_rshift(buf[X + Y * w], 24), 0;
+		local a0, a1 = (buf[X + Y * w] >> 24), 0;
 		if 0 <= x and x < w and 0 <= y and y < h then
-			a1 = bit_rshift(buf[x + y * w], 24) end
+			a1 = (buf[x + y * w] >> 24) end
 
 		local t = (thresh - a1) / (a0 - a1);
 		return t * X + (1 - t) * x + 0.5, t * Y + (1 - t) * y + 0.5;
@@ -2071,10 +2077,10 @@ local find_boundaries, find_all_boundaries do
 				local curr_opaque, curr_mark =
 					is_opaque(i, j, buf, w, h, th_i), marks[i + w * j];
 				if prev_opaque ~= curr_opaque and
-					(prev_opaque and bit_band(prev_mark, 2) or bit_band(curr_mark, 1)) == 0 then
+					(prev_opaque ? (prev_mark & 2) : (curr_mark & 1)) == 0 then
 					local X, Y, dx0, dy0 = i, j, 0, -1;
 					if prev_opaque then X, dy0 = i - 1, 1 end
-					marks[X + w * Y] = bit_bor(marks[X + w * Y], dy0 > 0 and 2 or 1);
+					marks[X + w * Y] |= (dy0 > 0 ? 2 : 1);
 
 					-- track the boundary until it closes.
 					local ax, ay = pt_cand_anchor(X, Y, dx0, dy0, buf, w, h, th);
@@ -2082,7 +2088,7 @@ local find_boundaries, find_all_boundaries do
 					local x, y, dx, dy = advance(X, Y, dx0, dy0, buf, w, h, th_i, conn_corner);
 					while x ~= X or y ~= Y or dx ~= dx0 or dy ~= dy0 do
 						if dx == 0 then
-							marks[x + w * y] = bit_bor(marks[x + w * y], dy > 0 and 2 or 1);
+							marks[x + w * y] |= (dy > 0 ? 2 : 1);
 						end
 						local cx, cy = pt_cand_anchor(x, y, dx, dy, buf, w, h, th);
 
