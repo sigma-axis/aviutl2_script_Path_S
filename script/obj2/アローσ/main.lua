@@ -556,7 +556,7 @@ path_s.path_mask_line(
 		width = antialias,
 		pattern = dither_pattern, seed = dither_seed,
 		rate = dither_rate,
-		cx = cx + obj.w / 2 + dither_X, cy = cy + obj.h / 2 + dither_Y,
+		cx = cx + W / 2 + dither_X, cy = cy + H / 2 + dither_Y,
 		size = dither_size, rot = dither_angle, inv = dither_invert,
 	},
 	nil, points, num_points - 1, false, 1,

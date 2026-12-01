@@ -1161,6 +1161,7 @@ However, usage documentation for this script in languages other than Japanese is
   dither_Y = num,            -- number 型で "dither::移動Y" の項目を上書き，または nil.
   dither_angle = num,        -- number 型で "dither::回転" の項目を上書き，または nil.
   dither_seed = num,         -- number 型で "dither::ノイズシード" の項目を上書き，または nil.
+  dither_invert = bool,      -- boolean 型で "dither::反転" を上書き，または nil. 0 を false, 0 以外を true として number 型も可能．
   inflation = num,           -- number 型で "塗り追加幅" の項目を上書き，または nil.
   alpha_fill = num,          -- number 型で "塗り透明度" の項目を上書き，または nil.
   mode_fill = str,           -- string 型で "塗り範囲" の項目を上書き，または nil.
@@ -1172,6 +1173,7 @@ However, usage documentation for this script in languages other than Japanese is
   fill_dither_Y = num,       -- number 型で "fill::dither::移動Y" の項目を上書き，または nil.
   fill_dither_angle = num,   -- number 型で "fill::dither::回転" の項目を上書き，または nil.
   fill_dither_seed = num,    -- number 型で "fill::dither::ノイズシード" の項目を上書き，または nil.
+  fill_dither_invert = bool, -- boolean 型で "fill::dither::反転" を上書き，または nil. 0 を false, 0 以外を true として number 型も可能．
   rand_period = num,         -- number 型で "ランダム周期" の項目を上書き，または nil.
   rand_amplify = num,        -- number 型で "ランダム振幅" の項目を上書き，または nil.
   rand_fix_end = bool,       -- boolean 型で "ランダム固定端" を上書き，または nil. 0 を false, 0 以外を true として number 型も可能．
@@ -1209,6 +1211,7 @@ However, usage documentation for this script in languages other than Japanese is
   dither_Y = num,       -- number 型で "dither::移動Y" の項目を上書き，または nil.
   dither_angle = num,   -- number 型で "dither::回転" の項目を上書き，または nil.
   dither_seed = num,    -- number 型で "dither::ノイズシード" の項目を上書き，または nil.
+  dither_invert = bool, -- boolean 型で "dither::反転" を上書き，または nil. 0 を false, 0 以外を true として number 型も可能．
   rand_period = num,    -- number 型で "ランダム周期" の項目を上書き，または nil.
   rand_amplify = num,   -- number 型で "ランダム振幅" の項目を上書き，または nil.
   rand_fix_end = bool,  -- boolean 型で "ランダム固定端" を上書き，または nil. 0 を false, 0 以外を true として number 型も可能．
@@ -1246,6 +1249,7 @@ However, usage documentation for this script in languages other than Japanese is
   dither_Y = num,       -- number 型で "dither::移動Y" の項目を上書き，または nil.
   dither_angle = num,   -- number 型で "dither::回転" の項目を上書き，または nil.
   dither_seed = num,    -- number 型で "dither::ノイズシード" の項目を上書き，または nil.
+  dither_invert = bool, -- boolean 型で "dither::反転" を上書き，または nil. 0 を false, 0 以外を true として number 型も可能．
   rand_period = num,    -- number 型で "ランダム周期" の項目を上書き，または nil.
   rand_amplify = num,   -- number 型で "ランダム振幅" の項目を上書き，または nil.
   rand_fix_end = bool,  -- boolean 型で "ランダム固定端" を上書き，または nil. 0 を false, 0 以外を true として number 型も可能．
@@ -1280,6 +1284,7 @@ However, usage documentation for this script in languages other than Japanese is
   dither_Y = num,           -- number 型で "dither::移動Y" の項目を上書き，または nil.
   dither_angle = num,       -- number 型で "dither::回転" の項目を上書き，または nil.
   dither_seed = num,        -- number 型で "dither::ノイズシード" の項目を上書き，または nil.
+  dither_invert = bool,     -- boolean 型で "dither::反転" を上書き，または nil. 0 を false, 0 以外を true として number 型も可能．
   head_type = str,          -- string 型で "矢じり配置" の項目を上書き，または nil.
   head_fig = str,           -- string 型で "矢じり図形" の項目を上書き，または nil.
   head_width = num,         -- number 型で "矢じり幅" の項目を上書き，または nil.
@@ -1329,6 +1334,7 @@ However, usage documentation for this script in languages other than Japanese is
   dither_Y = num,            -- number 型で "dither::移動Y" の項目を上書き，または nil.
   dither_angle = num,        -- number 型で "dither::回転" の項目を上書き，または nil.
   dither_seed = num,         -- number 型で "dither::ノイズシード" の項目を上書き，または nil.
+  dither_invert = bool,      -- boolean 型で "dither::反転" を上書き，または nil. 0 を false, 0 以外を true として number 型も可能．
   inflation = num,           -- number 型で "塗り追加幅" の項目を上書き，または nil.
   alpha_fill = num,          -- number 型で "塗り透明度" の項目を上書き，または nil.
   fill_dither_pattern = str, -- string 型で "fill::ディザリング" の項目を上書き，または nil.
@@ -1338,6 +1344,7 @@ However, usage documentation for this script in languages other than Japanese is
   fill_dither_Y = num,       -- number 型で "fill::dither::移動Y" の項目を上書き，または nil.
   fill_dither_angle = num,   -- number 型で "fill::dither::回転" の項目を上書き，または nil.
   fill_dither_seed = num,    -- number 型で "fill::dither::ノイズシード" の項目を上書き，または nil.
+  fill_dither_invert = bool, -- boolean 型で "fill::dither::反転" を上書き，または nil. 0 を false, 0 以外を true として number 型も可能．
   rand_period = num,         -- number 型で "ランダム周期" の項目を上書き，または nil.
   rand_amplify = num,        -- number 型で "ランダム振幅" の項目を上書き，または nil.
   rand_seed = num,           -- number 型で "ランダムシード" の項目を上書き，または nil.
@@ -1394,6 +1401,7 @@ radii = { uniform = 10; { 16, 8 }, nil, 20, nil }
   dither_Y = num,         -- number 型で "dither::移動Y" の項目を上書き，または nil.
   dither_angle = num,     -- number 型で "dither::回転" の項目を上書き，または nil.
   dither_seed = num,      -- number 型で "dither::ノイズシード" の項目を上書き，または nil.
+  dither_invert = bool,   -- boolean 型で "dither::反転" を上書き，または nil. 0 を false, 0 以外を true として number 型も可能．
   X = num, Y = num,       -- number 型で "移動X", "移動Y" の項目を上書き，または nil.
   zoom = num,             -- number 型で "拡大率" の項目を上書き，または nil.
   rotate = num,           -- number 型で "回転" の項目を上書き，または nil.
@@ -1448,6 +1456,7 @@ radii = { uniform = 10; { 16, 8 }, nil, 20, nil }
   dither_Y = num,         -- number 型で "dither::移動Y" の項目を上書き，または nil.
   dither_angle = num,     -- number 型で "dither::回転" の項目を上書き，または nil.
   dither_seed = num,      -- number 型で "dither::ノイズシード" の項目を上書き，または nil.
+  dither_invert = bool,   -- boolean 型で "dither::反転" を上書き，または nil. 0 を false, 0 以外を true として number 型も可能．
   X = num, Y = num,       -- number 型で "移動X", "移動Y" の項目を上書き，または nil.
   zoom = num,             -- number 型で "拡大率" の項目を上書き，または nil.
   rotate = num,           -- number 型で "回転" の項目を上書き，または nil.
@@ -1511,6 +1520,7 @@ radii = { uniform = 10; { 16, 8 }, nil, 20, nil }
   dither_Y = num,         -- number 型で "dither::移動Y" の項目を上書き，または nil.
   dither_angle = num,     -- number 型で "dither::回転" の項目を上書き，または nil.
   dither_seed = num,      -- number 型で "dither::ノイズシード" の項目を上書き，または nil.
+  dither_invert = bool,   -- boolean 型で "dither::反転" を上書き，または nil. 0 を false, 0 以外を true として number 型も可能．
   X = num, Y = num,       -- number 型で "移動X", "移動Y" の項目を上書き，または nil.
   zoom = num,             -- number 型で "拡大率" の項目を上書き，または nil.
   rotate = num,           -- number 型で "回転" の項目を上書き，または nil.
@@ -1565,6 +1575,7 @@ radii = { uniform = 10; { 16, 8 }, nil, 20, nil }
   dither_Y = num,         -- number 型で "dither::移動Y" の項目を上書き，または nil.
   dither_angle = num,     -- number 型で "dither::回転" の項目を上書き，または nil.
   dither_seed = num,      -- number 型で "dither::ノイズシード" の項目を上書き，または nil.
+  dither_invert = bool,   -- boolean 型で "dither::反転" を上書き，または nil. 0 を false, 0 以外を true として number 型も可能．
   rand_period = num,      -- number 型で "ランダム周期" の項目を上書き，または nil.
   rand_amplify = num,     -- number 型で "ランダム振幅" の項目を上書き，または nil.
   rand_seed = num,        -- number 型で "ランダムシード" の項目を上書き，または nil.
@@ -1609,9 +1620,9 @@ radii = { uniform = 10; { 16, 8 }, nil, 20, nil }
 
   [「輪郭パスσ」](#輪郭パスσ)の追加に伴って，[「追加フィルタここまで」](#追加フィルタここまで)を利用するように統合．
 
-##  次の改版予定
+##  改版履歴
 
-- **v2.60** (2026-??-??)
+- **v2.60** (2026-12-01)
 
   - ディザリングのパターンに `Halftone Triangle`, `Mesh`, `Mesh Triangle`, `Mesh Hexagon` を追加．
   - ディザリングのパターンの白黒を反転する設定項目を追加．
@@ -1620,7 +1631,7 @@ radii = { uniform = 10; { 16, 8 }, nil, 20, nil }
     - ディザリングのパターンに割り当てていた数値を変更．
     - ディザリングパターンのテーブルにパターン反転用のフィールドを追加．
 
-##  改版履歴
+  - 「アローσ」でディザリングパターンの拡縮回転の中心がずれていたのを修正．
 
 - **v2.51** (2026-11-15)
 
